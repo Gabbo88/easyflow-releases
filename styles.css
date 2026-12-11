@@ -197,7 +197,10 @@ th:first-child, td:first-child { position: sticky; left: 0; background: color-mi
 
 .kind { color: var(--muted); }
 .btn.soon { opacity: 0.55; pointer-events: none; }
-.dl-link { width: 100%; }
+.dl-link, .dl-wide { width: 100%; }
+.dl-card { align-content: start; } /* pulsanti allineati anche se una scheda ha una riga in meno */
+/* piattaforma non ancora disponibile: spenta ma leggibile (niente opacità) */
+.btn.coming { color: var(--muted); border: 1px dashed var(--border); background: transparent; cursor: default; pointer-events: none; }
 .notes { margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); padding: 12px 16px; }
 .notes summary { cursor: pointer; font-weight: 700; }
 .notes pre { white-space: pre-wrap; word-break: break-word; font: inherit; font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
@@ -304,7 +307,7 @@ main, footer { position: relative; z-index: 1; }
   .card:hover { transform: translateY(-5px); border-color: rgba(56, 189, 248, 0.5); box-shadow: var(--shadow), 0 0 0 1px rgba(56, 189, 248, 0.18); }
   .ai-step:hover, .step:hover { transform: translateX(4px); border-color: rgba(56, 189, 248, 0.45); }
   .btn { transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
-  .btn:hover:not(.soon) { transform: translateY(-2px); }
+  .btn:hover:not(.soon):not(.coming) { transform: translateY(-2px); }
   .btn-primary:hover { box-shadow: 0 14px 34px rgba(56, 189, 248, 0.42); filter: saturate(1.1); }
 }
 .btn:active:not(.soon) { transform: scale(0.98); }
