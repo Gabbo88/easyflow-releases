@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="pp.meta.title">EasyFlow – Informativa sulla Privacy e Cancellazione Dati</title>
-<meta name="description" content="Informativa sulla privacy di EasyFlow: dati cifrati sul dispositivo, AI locale, Google Drive appdata facoltativo, eliminazione completa e revoca accessi." data-i18n-content="pp.meta.desc">
-<meta name="theme-color" content="#0b0f19">
+<meta name="description" content="Informativa sulla privacy di EasyFlow: dati cifrati su Android, Windows e iOS, AI e OCR locali, Password dei backup su Google Drive appdata, eliminazione completa e revoca accessi." data-i18n-content="pp.meta.desc">
+<meta name="theme-color" content="#08090e">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -14,7 +14,10 @@
 (function () {
   try {
     var t = localStorage.getItem('ef-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    if (t !== 'light' && t !== 'dark') {
+      t = (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', t);
     document.documentElement.classList.add('js');
   } catch (e) {}
 })();
@@ -22,7 +25,6 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol></defs></svg>
-<div class="orb o1" aria-hidden="true"></div><div class="orb o2" aria-hidden="true"></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="nav">
@@ -45,14 +47,14 @@
 <main id="main">
   <div class="wrap">
     <article class="legal-article">
-      <span class="eyebrow" data-i18n="pp.eyebrow">Privacy &amp; Sicurezza</span>
+      <span class="eyebrow" data-i18n="pp.eyebrow">Privacy e sicurezza</span>
       <h1 data-i18n="pp.h1">Informativa sulla Privacy e Cancellazione dei Dati</h1>
       <p class="legal-meta" data-i18n="pp.meta.updated">Ultimo aggiornamento: Dicembre 2026 · Titolare: Gabriele Sacco (EasyFlow) · Contatto: segnalazioni.easyflow@gmail.com</p>
 
       <div class="legal-sections">
         <section class="card legal-section" id="locale">
           <h2 data-i18n="pp.s1.t">1. Architettura local-first e cifratura</h2>
-          <p data-i18n="pp.s1.p1">EasyFlow non richiede registrazione, non ha account proprietari e non dispone di server propri. Tutti i dati finanziari (movimenti, conti, saldi, categorie, budget, obiettivi, scadenze e allegati ricevuti/scontrini) risiedono localmente sul dispositivo dell'utente in un database SQLite cifrato tramite SQLCipher (AES-256) con chiave generata casualmente e custodita nell'archivio sicuro di sistema (Android Keystore / Apple Keychain).</p>
+          <p data-i18n="pp.s1.p1">EasyFlow non richiede registrazione, non ha account proprietari e non dispone di server propri. Tutti i dati finanziari (movimenti, conti, saldi, categorie, budget, obiettivi, scadenze, estratti conto CSV/Excel importati e allegati/scontrini) risiedono localmente sul dispositivo dell'utente — telefono o PC Windows — in un database SQLite cifrato tramite SQLCipher (AES-256) con chiave generata casualmente e custodita nell'archivio sicuro di sistema (Android Keystore, Windows DPAPI / Credential Locker, Apple Keychain). Anche la lettura e la conversione dei file CSV ed Excel avvengono interamente in locale.</p>
           <p data-i18n="pp.s1.p2">Il backup automatico di sistema Android (Auto Backup / trasferimento D2D) è disabilitato esplicitamente affinché il database cifrato non lasci il dispositivo senza il controllo dell'utente.</p>
         </section>
 
@@ -62,26 +64,28 @@
           <ul>
             <li data-i18n="pp.s2.l1">Le notifiche delle app non selezionate vengono ignorate immediatamente in memoria.</li>
             <li data-i18n="pp.s2.l2">L'estrazione di importo, esercente e valuta avviene al 100% sul dispositivo tramite regole locali e un piccolo modello neurale ONNX locale.</li>
-            <li data-i18n="pp.s2.l3">Nessun testo grezzo di notifica viene inviato a server di EasyFlow o di terze parti, salvo quando l'utente sceglie manualmente «Segnala notifica non riconosciuta» con importi e nomi già oscurati e preview modificabile prima dell'invio via email.</li>
+            <li data-i18n="pp.s2.l3">Nessun testo grezzo di notifica viene inviato a server di EasyFlow o di terze parti, salvo quando l'utente sceglie manualmente «Segnala notifica non riconosciuta» con importi e nomi già oscurati e bozza modificabile prima dell'invio via email.</li>
           </ul>
         </section>
 
         <section class="card legal-section" id="ai-locale">
-          <h2 data-i18n="pp.s3.t">3. AI, OCR e dettatura 100% sul dispositivo</h2>
-          <p data-i18n="pp.s3.p1">La scansione OCR di scontrini e documenti fotografici avviene offline sul dispositivo (Google ML Kit on-device su Android, Apple Vision su iOS). L'eventuale assistente conversazionale locale utilizza modelli eseguiti direttamente sull'hardware del dispositivo (LiteRT/Gemma su Android o Apple Foundation Models su iOS). Nessun prompt o documento finanziario viene inviato a servizi AI esterni nel cloud.</p>
+          <h2 data-i18n="pp.s3.t">3. Flowy, AI, OCR e dettatura 100% sul dispositivo</h2>
+          <p data-i18n="pp.s3.p1">La scansione OCR di scontrini e documenti fotografici avviene offline sul dispositivo (Google ML Kit on-device su Android, Windows OCR sui PC Windows, Apple Vision su iOS). L'assistente conversazionale Flowy risponde in locale usando regole deterministiche e, sui dispositivi compatibili e se attivato dall'utente, modelli linguistici eseguiti sull'hardware locale (LiteRT/Gemma su Android, Phi Silica sui PC Windows compatibili o Apple Foundation Models su iOS). Nessun prompt o documento finanziario viene inviato a servizi AI esterni nel cloud.</p>
           <p data-i18n-html="pp.s3.p2"><strong>Dettatura (facoltativa):</strong> nella schermata «Scrivi» puoi dettare un movimento. Il permesso del microfono (su Android <code>RECORD_AUDIO</code>) viene chiesto solo quando tocchi il microfono, e la voce è trasformata in testo dal riconoscimento vocale sul dispositivo. L'app non salva l'audio e non lo invia a nessuno. Se il dispositivo non ha il riconoscimento vocale locale, il microfono non compare. Puoi revocare il permesso quando vuoi dalle impostazioni del dispositivo.</p>
+          <p data-i18n-html="pp.s3.p3"><strong>Segnalazione volontaria di una risposta di Flowy:</strong> se scegli «Segnala risposta», l'app prepara una bozza nel tuo client email locale oscurando automaticamente importi, IBAN, carte, email e nomi noti. Nulla parte senza la tua revisione e conferma.</p>
         </section>
 
         <section class="card legal-section" id="drive">
-          <h2 data-i18n="pp.s4.t">4. Google Drive Backup, Sincronizzazione e Google API Limited Use</h2>
+          <h2 data-i18n="pp.s4.t">4. Google Drive Backup, Password dei backup e Google API Limited Use</h2>
           <p data-i18n-html="pp.s4.p1">Il collegamento a Google Drive è totalmente facoltativo. Per il backup e la sincronizzazione personale l'app richiede esclusivamente lo scope minimo necessario per l'archivio privato nascosto dell'app (<code>drive.appdata</code>), oltre al profilo email di visualizzazione dell'account collegato. Se e solo se l'utente attiva esplicitamente la funzione facoltativa <strong>Spazio Famiglia</strong>, viene richiesto separatamente in modo incrementale lo scope Google Drive (<code>https://www.googleapis.com/auth/drive</code>) unicamente per creare e leggere file cifrati end-to-end nella cartella condivisa <code>.EasyFlow_SharedSync</code> con i familiari autorizzati, senza mai leggere né indicizzare altri file su Google Drive e senza alcun server intermediario (architettura 100% client-side).</p>
-          <p data-i18n="pp.s4.p2">Tutti i pacchetti di backup e i nodi di sincronizzazione caricati su Google Drive sono cifrati autenticamente sul dispositivo (AES-GCM con chiave casuale custodita dall'utente) prima del trasferimento. Né EasyFlow né Google possono leggere il contenuto finanziario cifrato.</p>
+          <p data-i18n-html="pp.s4.p2">Tutti i pacchetti di backup, i nodi di sincronizzazione e le foto degli scontrini caricati su Google Drive sono cifrati autenticamente sul dispositivo (AES-GCM) prima del trasferimento. Con la <strong>Password dei backup</strong> facoltativa (accompagnata da un codice di recupero), l'utente protegge e avvolge anche la copia della chiave conservata in <code>drive.appdata</code>: così né EasyFlow né Google possono tecnicamente decifrare il contenuto finanziario.</p>
           <p data-i18n="pp.s4.p3">L'utilizzo delle informazioni ricevute dalle API di Google da parte di EasyFlow è conforme alle Norme sui dati utente dei servizi API Google, inclusi i requisiti di uso limitato (Limited Use).</p>
         </section>
 
         <section class="card legal-section" id="telemetria">
-          <h2 data-i18n="pp.s5.t">5. Diagnostica facoltativa degli errori (Sentry UE) e sito web</h2>
-          <p data-i18n="pp.s5.p1">L'invio automatico dei rapporti di arresto anomalo è spento per impostazione predefinita. Se attivato esplicitamente dall'utente nell'introduzione o nelle Impostazioni, invia esclusivamente dettagli tecnici (tipo eccezione, stack trace, versione app/OS) ai server Sentry situati nell'Unione Europea, previa rimozione di token, IBAN, email e importi numerici.</p>
+          <h2 data-i18n="pp.s5.t">5. Diagnostica minima facoltativa (Sentry UE) e runtime ONNX</h2>
+          <p data-i18n="pp.s5.p1">L'invio automatico dei rapporti di arresto anomalo è spento per impostazione predefinita. Se attivato esplicitamente dall'utente nell'introduzione o nelle Impostazioni, invia ai server Sentry situati nell'Unione Europea soltanto un inviluppo minimo con una lista chiusa di campi tecnici (tipo eccezione, stack trace, versione app e sistema operativo), escludendo errori di rete e rimuovendo token, IBAN, email, movimenti, saldi e password.</p>
+          <p data-i18n-html="pp.s5.p2">La telemetria integrata nel runtime ONNX utilizzato sul dispositivo è disattivata esplicitamente all'avvio dell'app (<code>ORT_DISABLE_TELEMETRY</code>).</p>
         </section>
 
         <section class="card legal-section" id="data-deletion">
@@ -105,7 +109,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="row"><span data-i18n="ft.version">EasyFlow</span><a href="index.html" data-i18n="pp.back">Home</a><a href="https://github.com/Gabbo88/easyflow-releases/releases" data-i18n="ft.releases">Versioni per Windows</a><a href="mailto:segnalazioni.easyflow@gmail.com" data-i18n="ft.report">Segnalazioni: segnalazioni.easyflow@gmail.com</a></div>
+    <div class="row"><span data-i18n="ft.version">EasyFlow</span><a href="index.html" data-i18n="pp.back">Home</a><a href="index.html#novita" data-i18n="nav.whatsnew">Novità</a><a href="mailto:segnalazioni.easyflow@gmail.com" data-i18n="ft.report">Segnalazioni: segnalazioni.easyflow@gmail.com</a></div>
     <div data-i18n="ft.legal">© 2026 EasyFlow · App indipendente, non affiliata a banche, wallet o a Google. Android, Windows e Apple sono marchi dei rispettivi proprietari.</div>
   </div>
 </footer>
